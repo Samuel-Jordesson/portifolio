@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { useProjects } from '../content.js'
 import { BackLink, RichText, useTitle } from '../shared.jsx'
 import NotFound from './NotFound.jsx'
@@ -6,16 +6,14 @@ import NotFound from './NotFound.jsx'
 export default function ProjectPage() {
   const { slug } = useParams()
   const projects = useProjects()
-  const index = projects ? projects.findIndex((p) => p.slug === slug) : -1
-  const project = projects?.[index]
+  const project = projects?.find((p) => p.slug === slug)
   useTitle(project?.title)
 
   if (!projects) return <main className="page container" />
   if (!project) return <NotFound />
-  const next = projects[(index + 1) % projects.length]
 
   return (
-    <main className="page container detail">
+    <main className="page container detail detail--project">
       <BackLink to="/projetos">Projetos</BackLink>
 
       <h1 className="detail-title">{project.title}</h1>
@@ -51,13 +49,6 @@ export default function ProjectPage() {
       <div className="detail-cover">{project.image && <img src={project.image} alt="" />}</div>
 
       <RichText text={project.content} />
-
-      {projects.length > 1 && (
-        <Link to={`/projetos/${next.slug}`} className="next-link">
-          <span>Próximo projeto</span>
-          {next.title} <span aria-hidden="true">→</span>
-        </Link>
-      )}
     </main>
   )
 }

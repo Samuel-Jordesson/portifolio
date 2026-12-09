@@ -5,7 +5,6 @@ import { avatar } from './data.js'
 const navItems = [
   { to: '/', label: 'Início' },
   { to: '/projetos', label: 'Projetos' },
-  { to: '/blog', label: 'Blog' },
   { to: '/#sobre', label: 'Sobre' },
   { to: '/#links', label: 'Links' },
 ]
@@ -14,10 +13,29 @@ export function Header() {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
     const onKey = (e) => e.key === 'Escape' && setOpen(false)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    if (!open) return () => window.removeEventListener('keydown', onKey)
+
+    // trava a rolagem com o menu aberto sem esconder a barra de scroll
+    // (overflow: hidden some com ela e a página "pula" pro lado)
+    const y = window.scrollY
+    const block = (e) => e.preventDefault()
+    const blockKeys = (e) => {
+      if ([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(e.key)) e.preventDefault()
+    }
+    const holdScroll = () => window.scrollY !== y && window.scrollTo(0, y)
+    window.addEventListener('wheel', block, { passive: false })
+    window.addEventListener('touchmove', block, { passive: false })
+    window.addEventListener('keydown', blockKeys)
+    window.addEventListener('scroll', holdScroll)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('wheel', block)
+      window.removeEventListener('touchmove', block)
+      window.removeEventListener('keydown', blockKeys)
+      window.removeEventListener('scroll', holdScroll)
+    }
   }, [open])
 
   return (

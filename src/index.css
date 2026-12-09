@@ -365,16 +365,24 @@ ul {
 
 /* Desktop: sanfona — o projeto com o mouse se expande e os outros viram pílulas */
 @media (min-width: 1025px) {
+  .projects .container {
+    container-type: inline-size;
+  }
+
+  /* o card aberto ocupa a largura toda menos as 3 pílulas e fica em 16:9;
+     a altura da sanfona sai dessa largura */
   .projects-grid {
+    --pill: 52px;
+    --open-w: calc(100cqw - 3 * (var(--pill) + 14px));
     display: flex;
-    height: 338px;
+    height: calc(var(--open-w) * 9 / 16);
     transition: gap 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .project-card {
     flex: 1 1 0;
     aspect-ratio: auto;
-    transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1), flex-basis 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .project-info h3 {
@@ -397,7 +405,7 @@ ul {
   }
 
   .projects-grid:has(.project-card:hover, .project-card:focus-visible) .project-card {
-    flex-grow: 0.2;
+    flex-grow: 1;
   }
 
   .projects-grid:has(.project-card:hover, .project-card:focus-visible) .project-info h3 {
@@ -405,7 +413,8 @@ ul {
   }
 
   .projects-grid:has(.project-card:hover, .project-card:focus-visible) .project-card:is(:hover, :focus-visible) {
-    flex-grow: 5;
+    flex-grow: 0;
+    flex-basis: var(--open-w);
   }
 
   .projects-grid:has(.project-card:hover, .project-card:focus-visible) .project-card:is(:hover, :focus-visible) .project-info h3 {
@@ -944,6 +953,42 @@ ul {
 .rich-text img {
   width: 100%;
   border-radius: 24px;
+}
+
+/* página do projeto: tudo centralizado; imagem menor e texto na mesma largura dela */
+.detail--project {
+  --col: 880px;
+  text-align: center;
+}
+
+.detail--project .back-link {
+  display: flex;
+  width: fit-content;
+}
+
+.detail--project .detail-title,
+.detail--project .detail-summary {
+  margin-inline: auto;
+}
+
+.detail--project .detail-meta {
+  max-width: var(--col);
+  margin-inline: auto;
+  justify-content: center;
+}
+
+.detail--project .detail-actions {
+  margin-left: 0;
+}
+
+.detail--project .detail-cover,
+.detail--project .rich-text {
+  max-width: var(--col);
+  margin-inline: auto;
+}
+
+.detail--project .rich-text {
+  text-align: left;
 }
 
 .next-link {

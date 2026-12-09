@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom'
 import Icon from '../Icons.jsx'
 import TechIcon from '../TechIcon.jsx'
 import { avatar, intro, about, links } from '../data.js'
-import { useProjects, usePosts } from '../content.js'
-import { Letters, PostCard, useInView, useTitle } from '../shared.jsx'
+import { useProjects } from '../content.js'
+import { Letters, useInView, useTitle } from '../shared.jsx'
 
 // Força do empurrão = velocidade do mouse (px/ms)
 const PUSH_THRESHOLD = 4 // acima disso a logo vira uma bola e é arremessada
@@ -289,27 +289,6 @@ function useProjectsExit(ref) {
   }, [ref])
 }
 
-function Blog() {
-  const [ref, inView] = useInView()
-  const posts = usePosts()
-
-  return (
-    <section id="blog" ref={ref} className={`blog container reveal ${inView ? 'in-view' : ''}`}>
-      <h2 className="section-title">
-        <Letters text="Blog" />
-      </h2>
-      <div className="blog-grid">
-        {posts
-          ? posts.slice(0, 3).map((post) => <PostCard key={post.slug} post={post} />)
-          : [0, 1, 2].map((i) => <div key={i} className="post-card is-loading" />)}
-      </div>
-      <Link to="/blog" className="see-all">
-        Ver todos
-      </Link>
-    </section>
-  )
-}
-
 function About() {
   const [ref, inView] = useInView()
 
@@ -396,7 +375,6 @@ export default function Home() {
     <main>
       <Hero />
       <Projects />
-      <Blog />
       <About />
       <Links />
     </main>
