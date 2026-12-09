@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom'
 import { useProjects } from '../content.js'
-import { BackLink, RichText, useTitle } from '../shared.jsx'
+import { RichText, useTitle } from '../shared.jsx'
 import NotFound from './NotFound.jsx'
 
 export default function ProjectPage() {
@@ -14,8 +14,6 @@ export default function ProjectPage() {
 
   return (
     <main className="page container detail detail--project">
-      <BackLink to="/projetos">Projetos</BackLink>
-
       <h1 className="detail-title">{project.title}</h1>
       <p className="detail-summary">{project.summary}</p>
 

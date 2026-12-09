@@ -365,17 +365,12 @@ ul {
 
 /* Desktop: sanfona — o projeto com o mouse se expande e os outros viram pílulas */
 @media (min-width: 1025px) {
-  .projects .container {
-    container-type: inline-size;
-  }
-
-  /* o card aberto ocupa a largura toda menos as 3 pílulas e fica em 16:9;
-     a altura da sanfona sai dessa largura */
+  /* altura fixa; o card com o mouse em cima fica deitado em 16:9 e os outros dividem o resto */
   .projects-grid {
-    --pill: 52px;
-    --open-w: calc(100cqw - 3 * (var(--pill) + 14px));
+    --h: 338px;
+    --open-w: calc(var(--h) * 16 / 9);
     display: flex;
-    height: calc(var(--open-w) * 9 / 16);
+    height: var(--h);
     transition: gap 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -959,11 +954,6 @@ ul {
 .detail--project {
   --col: 880px;
   text-align: center;
-}
-
-.detail--project .back-link {
-  display: flex;
-  width: fit-content;
 }
 
 .detail--project .detail-title,
